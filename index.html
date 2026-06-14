@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuan Mobile Notary — Rincon, GA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1E3631;
+    --paper:#EFF2EE;
+    --paper-2:#E3E9E2;
+    --seal:#A33B2E;
+    --brass:#B8932E;
+    --tide:#5C7A86;
+    --line:#CBD4C8;
+    --radius:4px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Source Sans 3', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 28px;}
+  h1,h2,h3{font-family:'Fraunces', serif;font-weight:600;letter-spacing:-0.01em;}
+  a{color:var(--seal);}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding:64px 0 56px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:44px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--tide);
+    margin-bottom:14px;
+  }
+  h1{font-size:2.6rem;line-height:1.08;margin-bottom:14px;}
+  .hero-sub{font-size:1.08rem;max-width:34ch;color:#3c4f49;}
+  .hero-actions{margin-top:26px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:13px 22px;
+    border-radius:var(--radius);
+    text-decoration:none;
+    display:inline-block;
+    border:1px solid var(--ink);
+    transition:all 0.15s ease;
+  }
+  .btn-primary{background:var(--ink);color:var(--paper);}
+  .btn-primary:hover{background:var(--seal);border-color:var(--seal);}
+  .btn-ghost{background:transparent;color:var(--ink);}
+  .btn-ghost:hover{background:var(--paper-2);}
+
+  /* ---------- SEAL ---------- */
+  .seal{
+    width:180px;height:180px;
+    transform:rotate(-7deg);
+    flex-shrink:0;
+  }
+  .seal-ring{fill:none;stroke:var(--seal);}
+  .seal-text{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:2px;
+    fill:var(--seal);
+  }
+  .seal-center{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    fill:var(--seal);
+    text-anchor:middle;
+  }
+
+  /* ---------- AVAILABILITY BAR ---------- */
+  .avail{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .avail .wrap{
+    padding:13px 28px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+  }
+  .avail .days{color:var(--brass);}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:60px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .section-head{margin-bottom:34px;}
+  .section-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:var(--tide);
+    letter-spacing:0.18em;
+    display:block;
+    margin-bottom:8px;
+  }
+  h2{font-size:1.7rem;}
+
+  /* services */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap:22px;
+  }
+  .service-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 22px 20px;
+  }
+  .service-card h3{font-size:1.08rem;margin-bottom:8px;}
+  .service-card p{font-size:0.92rem;color:#52635d;}
+  .tag{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--brass);
+    border:1px solid var(--brass);
+    border-radius:999px;
+    padding:3px 10px;
+    margin-top:10px;
+  }
+
+  /* service area */
+  .area-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:18px;
+  }
+  .area-list span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+    background:var(--paper-2);
+    padding:7px 14px;
+    border-radius:999px;
+    border:1px solid var(--line);
+  }
+
+  /* pricing */
+  table{width:100%;border-collapse:collapse;font-size:0.95rem;}
+  th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);}
+  th{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--tide);
+    font-weight:500;
+  }
+  td:last-child, th:last-child{text-align:right;font-family:'IBM Plex Mono', monospace;white-space:nowrap;}
+  .price-note{font-size:0.85rem;color:#67786f;margin-top:18px;}
+
+  /* how it works */
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:30px;
+    counter-reset:step;
+  }
+  .step{position:relative;padding-left:6px;}
+  .step::before{
+    counter-increment:step;
+    content:"0" counter(step);
+    font-family:'Fraunces', serif;
+    font-size:2.4rem;
+    color:var(--paper-2);
+    -webkit-text-stroke:1.5px var(--brass);
+    color:transparent;
+    display:block;
+    margin-bottom:8px;
+  }
+  .step h3{font-size:1.05rem;margin-bottom:6px;}
+  .step p{font-size:0.9rem;color:#52635d;}
+
+  /* contact / footer */
+  footer{padding:56px 0 64px;}
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:44px;
+    align-items:start;
+  }
+  .contact-grid h2{margin-bottom:10px;}
+  .contact-list{margin-top:18px;font-size:0.95rem;}
+  .contact-list div{margin-bottom:8px;}
+  .contact-list .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--tide);
+    display:block;
+    margin-bottom:2px;
+  }
+  .small-seal{
+    width:96px;height:96px;
+    margin-left:auto;
+    transform:rotate(8deg);
+    opacity:0.9;
+  }
+  .footer-bottom{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:#83948c;
+    margin-top:46px;
+    letter-spacing:0.04em;
+  }
+
+  @media (max-width: 680px){
+    .hero-grid{grid-template-columns:1fr;text-align:left;}
+    .seal{width:130px;height:130px;}
+    h1{font-size:2rem;}
+    .contact-grid{grid-template-columns:1fr;}
+    .small-seal{margin-left:0;margin-top:18px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <svg class="seal" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle class="seal-ring" cx="100" cy="100" r="92" stroke-width="2"/>
+      <circle class="seal-ring" cx="100" cy="100" r="80" stroke-width="1" stroke-dasharray="2 4"/>
+      <path id="curve" d="M 100,20 A 80,80 0 1 1 99.9,20" fill="none"/>
+      <text class="seal-text">
+        <textPath href="#curve" startOffset="0%">
+          KUAN MOBILE NOTARY • RINCON, GEORGIA •
+        </textPath>
+      </text>
+      <text class="seal-center" x="100" y="96" font-size="17">NOTARY</text>
+      <text class="seal-center" x="100" y="118" font-size="17">PUBLIC</text>
+      <text class="seal-center" x="100" y="138" font-size="10" letter-spacing="2" fill="var(--ink)">STATE OF GA</text>
+    </svg>
+    <div>
+      <span class="eyebrow">Mobile Notary &amp; Loan Signing Services</span>
+      <h1>We come to you — anywhere in Effingham &amp; Chatham County.</h1>
+      <p class="hero-sub">Commissioned notary public serving Rincon, Springfield, Guyton, Pooler, and Savannah. Weekend appointments at your home, office, or hospital — no trip to a bank required.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:kuanmobilenotary@gmail.com?subject=Notary%20Appointment%20Request">Request an appointment</a>
+        <a class="btn btn-ghost" href="#pricing">View pricing</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="avail">
+  <div class="wrap">
+    <span><span class="days">FRI · SAT · SUN</span> — appointments by request</span>
+    <span>kuanmobilenotary@gmail.com</span>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">SERVICES</span>
+      <h2>What I notarize</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>General Acknowledgments</h3>
+        <p>Powers of attorney, affidavits, deeds, contracts, and any document requiring a signer's acknowledgment before a notary.</p>
+      </div>
+      <div class="service-card">
+        <h3>Oaths &amp; Affirmations</h3>
+        <p>Sworn statements and affidavits requiring an oath administered by a notary public.</p>
+      </div>
+      <div class="service-card">
+        <h3>I-9 Employment Verification</h3>
+        <p>On-site identity document review for new hires, completed as an authorized representative for employers.</p>
+      </div>
+      <div class="service-card">
+        <h3>Loan Signing Services</h3>
+        <p>Mobile notary support for mortgage refinance and home loan closings — print, sign, and notarize the full package at your kitchen table.</p>
+        <span class="tag">NNA Certification In Progress</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="area">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">SERVICE AREA</span>
+      <h2>Based in Rincon, traveling across coastal Georgia</h2>
+    </div>
+    <p>Standard service area covers all of Effingham County. Extended appointments available in neighboring areas for an adjusted travel fee.</p>
+    <div class="area-list">
+      <span>Rincon</span>
+      <span>Springfield</span>
+      <span>Guyton</span>
+      <span>Clyo</span>
+      <span>Pooler</span>
+      <span>Bloomingdale</span>
+      <span>Savannah</span>
+      <span>Richmond Hill</span>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">PRICING</span>
+      <h2>Simple, upfront fees</h2>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Service</th><th>Fee</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Mobile appointment — Rincon, Springfield, Guyton (1–2 documents)</td><td>$45–$55</td></tr>
+        <tr><td>Mobile appointment — Pooler, Bloomingdale, Savannah, Richmond Hill</td><td>$60–$75</td></tr>
+        <tr><td>Each additional document or signer</td><td>+$5–$10</td></tr>
+        <tr><td>I-9 Employment Verification</td><td>$25</td></tr>
+        <tr><td>Loan signing package <em>(coming soon)</em></td><td>$75–$150</td></tr>
+      </tbody>
+    </table>
+    <p class="price-note">A $2 state notarial fee per stamp is included in the above. Exact pricing confirmed at booking based on location and number of documents.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">HOW IT WORKS</span>
+      <h2>Three steps, start to finish</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>Book your time</h3>
+        <p>Email kuanmobilenotary@gmail.com with the document type, your location, and a preferred Fri–Sun time.</p>
+      </div>
+      <div class="step">
+        <h3>We come to you</h3>
+        <p>Have your documents and a valid photo ID ready. All signers must be present at the appointment.</p>
+      </div>
+      <div class="step">
+        <h3>Sign &amp; notarize</h3>
+        <p>Documents are reviewed, signed, and notarized on the spot — usually done in under 20 minutes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="section-num">GET IN TOUCH</span>
+      <h2>Schedule your appointment</h2>
+      <p>Reach out by email to check availability — most requests get a reply within a few hours.</p>
+      <div class="contact-list">
+        <div>
+          <span class="label">Email</span>
+          <a href="mailto:kuanmobilenotary@gmail.com">kuanmobilenotary@gmail.com</a>
+        </div>
+        <div>
+          <span class="label">Availability</span>
+          Friday – Sunday, by appointment
+        </div>
+        <div>
+          <span class="label">Based In</span>
+          Rincon, Georgia (Effingham County)
+        </div>
+      </div>
+    </div>
+    <svg class="small-seal" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle class="seal-ring" cx="100" cy="100" r="92" stroke-width="2"/>
+      <circle class="seal-ring" cx="100" cy="100" r="80" stroke-width="1" stroke-dasharray="2 4"/>
+      <path id="curve2" d="M 100,20 A 80,80 0 1 1 99.9,20" fill="none"/>
+      <text class="seal-text">
+        <textPath href="#curve2" startOffset="0%">
+          KUAN MOBILE NOTARY • RINCON, GEORGIA •
+        </textPath>
+      </text>
+      <text class="seal-center" x="100" y="96" font-size="17">NOTARY</text>
+      <text class="seal-center" x="100" y="118" font-size="17">PUBLIC</text>
+      <text class="seal-center" x="100" y="138" font-size="10" letter-spacing="2" fill="var(--ink)">STATE OF GA</text>
+    </svg>
+  </div>
+  <div class="wrap footer-bottom">
+    Commissioned Notary Public, State of Georgia — Effingham County. Notarial fees comply with O.C.G.A. § 45-17-11.
+  </div>
+</footer>
+
+</body>
+</html>
